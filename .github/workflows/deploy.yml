@@ -1,30 +1,35 @@
-name: Django CI/cd Pipeline
-
+```yaml id="x3d0wf"
+name: Django CI/CD Pipeline
 
 on:
   push:
     branches:
       - main
-jobs:
 
+jobs:
 
   deploy:
     runs-on: ubuntu-latest
+
     steps:
+
     - name: Checkout Code
       uses: actions/checkout@v4
-      with:
-        host: ${{ secret.HOST }}
-        username: ${{ secret.USERNAME }}
-        key: ${{ secret.SSH_KEY }}
 
+    - name: Deploy to EC2
+      uses: appleboy/ssh-action@master
+
+      with:
+        host: ${{ secrets.HOST }}
+        username: ${{ secrets.USERNAME }}
+        key: ${{ secrets.SSH_KEY }}
 
         script: |
           cd django-3tier-app
+
           git pull origin main
 
-
           docker compose down
+
           docker compose up --build -d
-
-
+```
