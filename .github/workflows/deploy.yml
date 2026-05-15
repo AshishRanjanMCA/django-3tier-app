@@ -1,4 +1,4 @@
-```yaml id="x3d0wf"
+
 name: Django CI/CD Pipeline
 
 on:
@@ -32,4 +32,4 @@ jobs:
           docker compose down
 
           docker compose up --build -d
-```
+
