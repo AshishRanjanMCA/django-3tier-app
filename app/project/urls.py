@@ -19,7 +19,7 @@ from django.urls import path
 from django.http import HttpResponse
 
 def home(request):
-    return HttpResponse("Django 3-Tier App Running Successfully")
+    return HttpResponse("Django 3-Tier App Running and GITHUB ACTION")
 
 urlpatterns = [
     path('admin/', admin.site.urls),
